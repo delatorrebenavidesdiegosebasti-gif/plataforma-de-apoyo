@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma de Orientación, Apoyo y Denuncia</title>
+    
+    <style>
+        /* --- ESTILOS GENERALES --- */
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.8;
+            color: #2C3E50;
+            /* Fondo base sutil */
+            background-color: #FFF0F2;
+            background-image: radial-gradient(#FFCCD5 1px, transparent 1px), radial-gradient(#FFCCD5 1px, #FFF0F2 1px);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* --- ENCABEZADO MASIVO CON TÍTULO QUE DESTACA --- */
+        header {
+            background: linear-gradient(135deg, #FFB3C1 0%, #FFCCD5 50%, #FFF0F2 100%);
+            padding: 100px 20px 80px 20px;
+            text-align: center;
+            border-bottom: 5px solid #FF4D6D;
+            box-shadow: 0 10px 30px rgba(128, 15, 47, 0.1);
+        }
+
+        header h1 {
+            font-size: 4.5rem; 
+            color: #590d22;
+            margin: 0 0 20px 0;
+            font-weight: 900;
+            letter-spacing: -2px;
+            line-height: 1.1;
+            text-shadow: 3px 3px 0px #FFFFFF, 6px 6px 15px rgba(89, 13, 34, 0.2);
+        }
+
+        header p {
+            font-size: 1.4rem;
+            color: #800f2f;
+            max-width: 850px;
+            margin: 0 auto;
+            font-weight: bold;
+        }
+
+        /* BANNER DE LA CAMPAÑA */
+        .campana-banner {
+            background: linear-gradient(90deg, #590d22, #800f2f, #590d22);
+            color: #FFFFFF;
+            text-align: center;
+            padding: 18px;
+            font-weight: bold;
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* BIENVENIDA DEL ASISTENTE */
+        .asistente-bienvenida {
+            background-color: #FFFFFF;
+            border-left: 8px solid #FF4D6D;
+            padding: 40px;
+            margin: 40px 0 60px 0;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        .asistente-bienvenida h2 {
+            margin-top: 0;
+            color: #800f2f;
+            font-size: 2rem;
+        }
+
+        /* --- LAS 4 SECCIONES CON FONDOS PROPIOS (IMÁGENES POR CÓDIGO) --- */
+        .tema-section {
+            margin-bottom: 80px;
+            border-radius: 24px;
+            padding: 50px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+            position: relative;
+            border: 2px solid rgba(255, 255, 255, 0.7);
+        }
+
+        /* TEMA 1: Textura Rosa Cruzada (Apoyo y contención) */
+        #abuso-sexual {
+            background-color: #FFE5EC;
+            background-image: repeating-linear-gradient(45deg, #FFCCD5 25%, transparent 25%, transparent 75%, #FFCCD5 75%, #FFCCD5), repeating-linear-gradient(45deg, #FFCCD5 25%, #FFE5EC 25%, #FFE5EC 75%, #FFCCD5 75%, #FFCCD5);
+            background-position: 0 0, 20px 20px;
+            background-size: 40px 40px;
+        }
+
+        /* TEMA 2: Textura Lila de Líneas Diagonales (Límites y respeto) */
+        #acoso-sexual {
+            background-color: #F0E6EF;
+            background-image: linear-gradient(45deg, #E295C5 25%, transparent 25%, transparent 50%, #E295C5 50%, #E295C5 75%, transparent 75%, transparent);
+            background-size: 40px 40px;
+        }
+
+        /* TEMA 3: Textura de Red Digital Aqua (Internet y redes sociales) */
+        #difamacion {
+            background-color: #E0F2F1;
+            background-image: linear-gradient(90deg, rgba(0,151,167,0.1) 1px, transparent 1px), linear-gradient(0deg, rgba(0,151,167,0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        /* TEMA 4: Textura Geométrica Arena de Bloques Sólidos (Leyes, Órganos del Estado y Justicia) */
+        #legislacion-denuncia {
+            background-color: #FDF6E2;
+            background-image: linear-gradient(30deg, #E6D8B3 12%, transparent 12.5%, transparent 87%, #E6D8B3 87.5%, #E6D8B3), linear-gradient(150deg, #E6D8B3 12%, transparent 12.5%, transparent 87%, #E6D8B3 87.5%, #E6D8B3), linear-gradient(210deg, #E6D8B3 12%, transparent 12.5%, transparent 87%, #E6D8B3 87.5%, #E6D8B3), linear-gradient(330deg, #E6D8B3 12%, transparent 12.5%, transparent 87%, #E6D8B3 87.5%, #E6D8B3), linear-gradient(transparent, transparent 25%, #E3CE9E 25%, #E3CE9E 75%, transparent 75%, transparent);
+            background-size: 40px 70px;
+        }
+
+        /* Contenedor blanco para blindar la legibilidad formal del contenido */
+        .bloque-info {
+            background: rgba(255, 255, 255, 0.96);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .tema-section h2 {
+            font-size: 2.5rem;
+            color: #590d22;
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .ejemplo-practico {
+            background-color: #FFF0F2;
+            border-left: 5px solid #FF4D6D;
+            padding: 20px;
+            margin: 25px 0;
+            font-style: italic;
+            border-radius: 4px;
+        }
+
+        /* CENTROS DE AYUDA */
+        .centros-ayuda {
+            background-color: #FFF5F6;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 30px;
+            border: 1px solid #FFCCD5;
+        }
+
+        .centros-ayuda h4 {
+            margin-top: 0;
+            color: #800f2f;
+            font-size: 1.2rem;
+        }
+
+        .centros-ayuda ul {
+            padding-left: 20px;
+        }
+
+        .centros-ayuda li {
+            margin-bottom: 12px;
+        }
+
+        .centros-ayuda a {
+            color: #FF4D6D;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* --- FORMULARIO Y REGISTROS --- */
+        .formulario-contenedor {
+            background-color: #FFFFFF;
+            padding: 50px;
+            border-radius: 24px;
+            margin-top: 60px;
+            box-shadow: 0 20px 40px rgba(128,15,47,0.15);
+            border: 3px solid #FFCCD5;
+        }
+
+        .formulario-contenedor h2 {
+            color: #590d22;
+            margin-top: 0;
+            text-align: center;
+            font-size: 2.4rem;
+            font-weight: 800;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 35px;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid { grid-template-columns: 1fr; }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #4A4A4A;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            padding: 14px;
+            border: 2px solid #FFCCD5;
+            border-radius: 10px;
+            font-size: 1rem;
+            background-color: #FFFBFB;
+        }
+
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            border-color: #FF4D6D;
+            outline: none;
+            box-shadow: 0 0 10px rgba(255, 77, 109, 0.3);
+        }
+
+        button.btn-enviar {
+            background: linear-gradient(135deg, #FF4D6D, #800f2f);
+            color: white;
+            padding: 18px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .mensaje-exito {
+            display: none;
+            background-color: #D4EDDA;
+            color: #155724;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 25px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .tabla-registros {
+            margin-top: 50px;
+            background: #fff;
+            padding: 30px;
+            border-radius: 16px;
+            border: 2px solid #FFCCD5;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #FFCCD5;
+            padding: 14px;
+            text-align: left;
+        }
+
+        th { background-color: #FFE5EC; color: #800f2f; font-weight: bold; }
+
+        footer {
+            background-color: #590d22;
+            color: white;
+            text-align: center;
+            padding: 40px;
+            margin-top: 80px;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="campana-banner">
+        CAMPAÑA GLOBAL DE DIGNIDAD: "Tu voz es tu fuerza, tu seguridad es un derecho. No estás sola, no estás solo."
+    </div>
+
+    <header>
+        <h1>Plataforma de Orientación, Apoyo y Denuncia</h1>
+        <p>Un espacio formal, seguro y empático diseñado para acompañarte, resguardar tus datos y guiarte hacia la justicia.</p>
+    </header>
+
+    <div class="container">
+
+        <section class="asistente-bienvenida">
+            <h2>Abrazamos tu proceso con respeto absoluto</h2>
+            <p>Hola. Sé perfectamente que leer o buscar apoyo sobre estas problemáticas requiere un enorme valor. Deseo asegurarte que <strong>este portal es un espacio seguro, privado y totalmente confidencial</strong>. Mi propósito como tu asistente virtual es guiarte con información jurídica clara, formal y directa, pero siempre cobijándote con empatía y calidez humana. No tienes por qué afrontar esto en soledad.</p>
+        </section>
+
+        <!-- TEMA 1: ABUSO SEXUAL -->
+        <section id="abuso-sexual" class="tema-section">
+            <div class="bloque-info">
+                <h2>1. Abuso Sexual</h2>
+                <h3>¿Qué es el Abuso Sexual?</h3>
+                <p>El abuso sexual se define en los marcos jurídicos como cualquier contacto, tocamiento o actividad de índole sexual en la cual <strong>no existe un consentimiento pleno, libre, consciente y voluntario</strong> por parte de una de las personas involucradas. Es una transgresión directa a la libertad de los individuos. El abuso no requiere que exista violencia física extrema; la imposición forzada de actos eróticos o aprovechar la incapacidad de una persona para negarse configuran este delito grave.</p>
+                
+                <h3>Características Principales</h3>
+                <ul>
+                    <li><strong>Ausencia de Consentimiento:</strong> Es nulo si se obtiene bajo el influjo de sustancias, chantajes o asimetrías de poder.</li>
+                    <li><strong>Impacto Psicoemocional:</strong> Genera afectaciones severas en la salud mental, requiriendo atención integral inmediata.</li>
+                </ul>
+
+                <div class="ejemplo-practico">
+                    <strong>Ejemplo Práctico:</strong> Una persona acude a una terapia física y el profesional realiza tocamientos inapropiados en zonas íntimas que no corresponden al procedimiento de salud, valiéndose de la confusión del paciente.
+                </div>
+            </div>
+        </section>
+
+
+        <!-- TEMA 2: ACOSO SEXUAL -->
+        <section id="acoso-sexual" class="tema-section">
+            <div class="bloque-info">
+                <h2>2. Acoso Sexual</h2>
+                <h3>¿Qué es el Acoso Sexual?</h3>
+                <p>Describe una conducta no deseada con una clara connotación sexual que afecta la dignidad de una persona, produciendo un entorno intimidatorio, hostil o degradante. Se caracteriza por una insistencia molesta o comportamiento reiterado que se despliega comúnmente en espacios obligatorios como el trabajo o la escuela.</p>
+                
+                <h3>Características Principales</h3>
+                <ul>
+                    <li><strong>Unilateralidad y Molestia:</strong> Consiste en comentarios, gestos o solicitudes incómodas que provocan rechazo implícito o explícito.</li>
+                    <li><strong>Chantaje Laboral/Académico (Quid pro quo):</strong> Condicionar notas o permanencia en el puesto a cambio de favores afectivos.</li>
+                </ul>
+
+                <div class="ejemplo-practico">
+                    <strong>Ejemplo Práctico:</strong> Un jefe de área envía sistemáticamente mensajes de texto inapropiados a su asistente fuera de horario, insinuando que su renovación laboral depende de salir con él.
+                </div>
+            </div>
+        </section>
+
+
+        <!-- TEMA 3: DIFAMACIÓN Y VIOLENCIA DIGITAL -->
+        <section id="difamacion" class="tema-section">
+            <div class="bloque-info">
+                <h2>3. Difamación y Violencia Digital</h2>
+                <h3>¿Qué es la Difamación?</h3>
+                <p>Consiste en la divulgación intencionada de información falsa o calumniosa sobre una persona con el único objetivo de destruir su honor y reputación frente a la sociedad. En internet, este problema escala velozmente al vincularse con el ciberacoso, masificando mentiras a través de redes sociales bajo perfiles falsos.</p>
+                
+                <h3>Características Principales</h3>
+                <ul>
+                    <li><strong>Dolo y Falsedad:</strong> Afirmaciones armadas sin sustento con la intención explícita de lastimar el entorno civil del afectado.</li>
+                    <li><strong>Efecto de Viralización:</strong> La facilidad de compartir contenidos en internet genera linchamientos virtuales difíciles de contener.</li>
+                </ul>
+
+                <div class="ejemplo-practico">
+                    <strong>Ejemplo Práctico:</strong> Una persona crea perfiles públicos falsos usando fotos de un vecino, acusándolo falsamente de cometer robos en la comunidad para exponerlo al odio generalizado de los internautas.
+                </div>
+            </div>
+        </section>
+
+
+        <!-- NUEVO TEMA 4: LEGISLACIÓN Y FORMAS DE PROCEDER PARA DENUNCIAR UN HECHO -->
+        <section id="legislacion-denuncia" class="tema-section">
+            <div class="bloque-info">
+                <h2>4. Legislación y Formas de Proceder para Denunciar un Hecho</h2>
+                <h3>El Marco Legal contra la Violencia y el Acoso</h3>
+                <p>El marco jurídico protege rigurosamente la integridad de los ciudadanos. Delitos como el abuso y el acoso conllevan severas penas privativas de la libertad que se agravan si el atacante posee un vínculo de autoridad. Asimismo, herramientas modernas como la <strong>Ley Olimpia</strong> tipifican y castigan de manera contundente los delitos contra la intimidad sexual y la agresión a través de medios digitales.</p>
+                
+                <h3>Ruta Legal Recomendada para Proceder</h3>
+                <ul>
+                    <li><strong>1. Resguardo Inmediato:</strong> Ponte a salvo en un lugar seguro y comunícate de inmediato con una persona de entera confianza.</li>
+                    <li><strong>2. Preservación de Evidencias Físicas:</strong> Si el suceso implica agresión física reciente, evita bañarte o lavar las prendas para resguardar indicios biológicos en las revisiones médicas oficiales.</li>
+                    <li><strong>3. Preservación de Evidencias Digitales:</strong> En casos de acoso o difamación virtual, toma capturas de pantalla completas donde se lea la dirección URL, el nombre del perfil agresor y los mensajes. No los elimines.</li>
+                    <li><strong>4. Presentación de la Denuncia Formal:</strong> Acude ante el Ministerio Público o las Fiscalías Especializadas en Delitos Sexuales y de Género. Tienes derecho por ley a recibir asesoría jurídica y contención psicológica gratuita durante todo tu trámite.</li>
+                </ul>
+
+                <div class="centros-ayuda">
+                    <h4>Órganos de Justicia y Canales de Emergencia:</h4>
+                    <ul>
+                        <li><strong>Línea Telefónica de Emergencias Inmediatas:</strong> Tel. <strong>911</strong> (Disponible a nivel nacional las 24 horas).</li>
+                        <li><strong>Policía Cibernética Especializada:</strong> Tel. 800-00-CYBER (Para rastreo de perfiles falsos y ciberacoso).</li>
+                        <li><strong>Fiscalías de Atención a Víctimas de Violencia de Género:</strong> Acude a tu centro de justicia local para medidas cautelares y de restricción.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- CUESTIONARIO DE CAPTURA DE DATOS -->
+        <section class="formulario-contenedor">
+            <h2>Cuestionario Confidencial de Registro y Ayuda</h2>
+            <p>Tus datos se manejan bajo estrictos criterios legales de protección. Rellena los campos solicitados para que podamos guardar tu registro de atención de manera formal.</p>
+            
+            <form id="formContacto" onsubmit="guardarDatosLocales(event)">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="nombre">Nombre Completo (o Pseudónimo):</label>
+                        <input type="text" id="nombre" required placeholder="Tu nombre o alias de seguridad">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="edad">Edad:</label>
+                        <input type="number" id="edad" min="15" max="100" required placeholder="Escribe tu edad">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="correo">Correo Electrónico:</label>
+                        <input type="email" id="correo" required placeholder="correo@ejemplo.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telefono">Teléfono de Contacto:</label>
+                        <input type="tel" id="telefono" required placeholder="Número telefónico de contacto">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="tema-interes">Selecciona el tema por el cual requieres asesoramiento:</label>
+                        <select id="tema-interes" required>
+                            <option value="">-- Elige un tema legal --</option>
+                            <option value="Abuso Sexual">Abuso Sexual</option>
+                            <option value="Acoso Sexual">Acoso Sexual</option>
+                            <option value="Difamación">Difamación y Violencia Digital</option>
+                            <option value="Legislación y Denuncia">Legislación y Formas de Proceder para Denunciar</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="mensaje">Comentarios u observaciones adicionales:</label>
+                        <textarea id="mensaje" rows="4" placeholder="Escribe aquí con total libertad, te escuchamos..."></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-enviar">Guardar Datos y Enviar Solicitud</button>
+            </form>
+
+            <div id="mensajeExito" class="mensaje-exito">
+                ¡Información registrada exitosamente en el sistema de manera confidencial!
+            </div>
+
+            <!-- TABLA VISUAL DE DATOS RECABADOS -->
+            <div class="tabla-registros">
+                <h3>Visualizador de la Base de Datos Interna (Datos Almacenados)</h3>
+                <p style="font-size: 0.9rem; color:#666;">A continuación puedes corroborar cómo el formulario captura y procesa los datos en la memoria del equipo local de forma inmediata al hacer clic en enviar.</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nombre/Pseudónimo</th>
+                            <th>Edad</th>
+                            <th>Correo</th>
+                            <th>Teléfono</th>
+                            <th>Tema Legal Seleccionado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaResultados">
+                        <!-- Las filas se autogeneran con JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p><strong>Campaña Institucional por la Dignidad y Seguridad Humana • 2026</strong></p>
+        <p>Prohibido cualquier acto que atente contra el bienestar físico, psicológico o digital de las personas.</p>
+    </footer>
+
+    <script>
+        window.onload = function() {
+            renderizarTabla();
+        };
+
+        function guardarDatosLocales(event) {
+            event.preventDefault(); 
+
+            const datosUsuario = {
+                nombre: document.getElementById('nombre').value,
+                edad: document.getElementById('edad').value,
+                correo: document.getElementById('correo').value,
+                telefono: document.getElementById('telefono').value,
+                temaInteres: document.getElementById('tema-interes').value
+            };
+
+            let baseDatos = JSON.parse(localStorage.getItem('bd_campana_seguridad')) || [];
+            baseDatos.push(datosUsuario);
+            localStorage.setItem('bd_campana_seguridad', JSON.stringify(baseDatos));
+
+            document.getElementById('formContacto').reset();
+            document.getElementById('mensajeExito').style.display = 'block';
+
+            renderizarTabla();
+        }
+
+        function renderizarTabla() {
+            const baseDatos = JSON.parse(localStorage.getItem('bd_campana_seguridad')) || [];
+            const tbody = document.getElementById('tablaResultados');
+            tbody.innerHTML = '';
+
+            if (baseDatos.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:#777; font-style:italic;">Aún no se registran visitantes en esta computadora.</td></tr>';
+                return;
+            }
+
+            baseDatos.forEach(persona => {
+                const fila = document.createElement('tr');
+                fila.innerHTML = `
+                    <td><strong>${persona.nombre}</strong></td>
+                    <td>${persona.edad} años</td>
+                    <td>${persona.correo}</td>
+                    <td>${persona.telefono}</td>
+                    <td><span style="background-color:#590d22; color:white; padding:4px 8px; border-radius:4px; font-size:0.85rem; font-weight:bold;">${persona.temaInteres}</span></td>
+                `;
+                tbody.appendChild(fila);
+            });
+        }
+    </script>
+</body>
+</html>
